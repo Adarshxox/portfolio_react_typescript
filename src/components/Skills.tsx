@@ -1,19 +1,25 @@
 import React from 'react';
-import { FiAward, FiCode, FiCpu, FiLayers, FiUsers } from 'react-icons/fi';
+import { FiAward, FiCode, FiCpu, FiDatabase, FiLayers, FiShield, FiUsers } from 'react-icons/fi';
 
-const SKILL_GROUPS = [
+type SkillGroup = {
+  title: string;
+  icon: React.ReactNode;
+  tagClass: string;
+  layout?: 'wide' | 'full';
+  items: string[];
+};
+
+const SKILL_GROUPS: SkillGroup[] = [
   {
     title: 'Languages',
     icon: <FiCode aria-hidden="true" />,
     tagClass: 'tag--primary',
-    wide: false,
     items: ['TypeScript', 'Python', 'JavaScript', 'SQL', 'Bash', 'HTML / CSS'],
   },
   {
     title: 'Frameworks & Libraries',
     icon: <FiLayers aria-hidden="true" />,
     tagClass: 'tag--cyan',
-    wide: false,
     items: [
       'Next.js 16',
       'React 19',
@@ -28,16 +34,32 @@ const SKILL_GROUPS = [
   },
   {
     title: 'Security & Testing',
-    icon: <FiCpu aria-hidden="true" />,
+    icon: <FiShield aria-hidden="true" />,
     tagClass: 'tag--emerald',
-    wide: false,
     items: ['JWT (jose)', 'bcryptjs', 'Playwright E2E', 'ESLint', 'Postman', 'Docker', 'Git'],
   },
   {
+    title: 'AI Tools, APIs & Workflows',
+    icon: <FiCpu aria-hidden="true" />,
+    tagClass: 'tag--primary',
+    layout: 'wide',
+    items: [
+      'LangGraph',
+      'Gemini API',
+      'OpenAI API',
+      'LLM Integration',
+      'Prompt Engineering',
+      'RAG Pipelines',
+      'Structured Outputs',
+      'AI Workflow Automation',
+      'Antigravity',
+    ],
+  },
+  {
     title: 'Databases, Cloud & Creative Tools',
-    icon: <FiLayers aria-hidden="true" />,
+    icon: <FiDatabase aria-hidden="true" />,
     tagClass: '',
-    wide: true,
+    layout: 'wide',
     items: [
       'PostgreSQL (Neon)',
       'MySQL',
@@ -59,7 +81,7 @@ const SKILL_GROUPS = [
     title: 'Soft Skills & Specialized Training',
     icon: <FiUsers aria-hidden="true" />,
     tagClass: '',
-    wide: true,
+    layout: 'full',
     items: [
       'Problem Solving',
       'Adaptability',
@@ -86,12 +108,12 @@ const Skills: React.FC = () => {
             <span className="section-kicker">Capabilities</span>
             <h2 className="section-title">Skills &amp; Training</h2>
             <p className="section-subtitle">
-              Full-stack engineering technologies paired with QA automation, DevOps tooling, and creative multimedia production.
+              Full-stack engineering technologies paired with AI integration, QA automation, DevOps tooling, and creative multimedia production.
             </p>
           </div>
           <span className="pill">
             <FiAward aria-hidden="true" />
-            <span>Full-Stack + Creative</span>
+            <span>Full-Stack + AI + Creative</span>
           </span>
         </div>
 
@@ -99,7 +121,7 @@ const Skills: React.FC = () => {
           {SKILL_GROUPS.map((group) => (
             <div
               key={group.title}
-              className={`bento-card skill-card${group.wide ? ' skill-card--wide' : ''} reveal`}
+              className={`bento-card skill-card${group.layout ? ` skill-card--${group.layout}` : ''} reveal`}
             >
               <div className="skill-card-head">
                 <span className="skill-icon">{group.icon}</span>
