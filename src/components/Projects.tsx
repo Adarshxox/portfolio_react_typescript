@@ -211,11 +211,16 @@ const Projects: React.FC = () => {
 
   useEffect(() => {
     if (!modal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setModal(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [modal]);
 
   return (
@@ -623,7 +628,7 @@ const Projects: React.FC = () => {
           <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h3>{modal.title}</h3>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div className="modal-header-actions">
                 {'externalUrl' in modal && modal.externalUrl && (
                   <a
                     className="btn btn--sm"

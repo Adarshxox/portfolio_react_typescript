@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FiSun, FiMoon, FiMenu, FiX, FiDownload } from 'react-icons/fi';
 
 const NAV_ITEMS = [
@@ -11,10 +11,18 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
+const syncThemeColorMeta = (nextTheme: 'dark' | 'light') => {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (meta) {
+    meta.content = nextTheme === 'light' ? '#f6f7fb' : '#07090f';
+  }
+};
+
 const Navbar: React.FC = () => {
   const [activeId, setActiveId] = useState<string>('home');
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const sectionIds = ['home', ...NAV_ITEMS.map((item) => item.id)];
@@ -42,17 +50,40 @@ const Navbar: React.FC = () => {
     const next: 'dark' | 'light' = saved === 'light' || saved === 'dark' ? saved : 'dark';
     setTheme(next);
     document.documentElement.classList.toggle('light', next === 'light');
+    syncThemeColorMeta(next);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [menuOpen]);
 
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
     document.documentElement.classList.toggle('light', next === 'light');
+    syncThemeColorMeta(next);
     localStorage.setItem('theme', next);
   };
 
   return (
-    <header className="navbar">
+    <header className="navbar" ref={headerRef}>
       <div className="container">
         <div className="nav-inner">
           <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
@@ -74,7 +105,7 @@ const Navbar: React.FC = () => {
 
           <div className="nav-actions">
             <a
-              className="btn btn--sm"
+              className="btn btn--sm nav-resume-btn"
               href="/Adarsh_Resume.pdf"
               target="_blank"
               rel="noreferrer noopener"

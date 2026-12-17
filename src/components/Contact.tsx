@@ -98,9 +98,9 @@ const Contact: React.FC = () => {
                 <MdEmail aria-hidden="true" />
                 <span>Email Me</span>
               </a>
-              <button type="button" className="btn" onClick={copyEmail}>
+              <button type="button" className="btn contact-email-btn" onClick={copyEmail}>
                 {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
-                <span>{copied ? 'Email Copied' : CONTACT_EMAIL}</span>
+                <span className="contact-email-text">{copied ? 'Email Copied' : CONTACT_EMAIL}</span>
               </button>
               <a
                 className="btn"
